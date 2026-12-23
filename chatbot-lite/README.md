@@ -1,6 +1,6 @@
-# faq_retrieval
+# triplaBotLite
 
-A service that answers hotel guest questions from the hotel's FAQs. `POST /ask` finds the matching FAQ and has a local LLM (Ollama) write the reply.
+A self-hosted service that answers hotel guest questions from the hotel's FAQs. `POST /ask` finds the matching FAQ and has a local LLM (Ollama) write the reply. (The Python package, Docker image and container are named `faq_retrieval`.)
 
 ## Prerequisites
 

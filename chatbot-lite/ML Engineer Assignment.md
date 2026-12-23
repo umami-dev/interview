@@ -1,4 +1,6 @@
-
+<div align="center">
+   <img src="/img/logo.svg?raw=true" width=600 style="background-color:white;">
+</div>
 
 ## Overview
 
