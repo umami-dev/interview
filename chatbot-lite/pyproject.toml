@@ -1,0 +1,29 @@
+[project]
+name = "chatbot-lite"
+version = "0.1.0rc0"
+description = "FAQ retrieval service — multilingual-e5-small embeddings over a SQLite vector DB"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.10,<3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Tripla" }
+]
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.30.6",
+    "numpy>=1.26,<3",
+    "scikit-learn>=1.5",
+    "fastembed>=0.9.1",
+    "langchain-core>=0.3",
+    "langchain-ollama>=0.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ipykernel", "pre-commit==3.8.0"]
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["faq_retrieval*"]
