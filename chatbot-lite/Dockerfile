@@ -71,5 +71,7 @@ WORKDIR /app
 COPY --from=base /app /app
 COPY --from=db /app/faq.db /app/faq.db
 COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+# Strip CRLF (Windows checkouts) so the `#!/bin/sh` shebang resolves, and make sure the script is executable.
+RUN sed -i 's/\r$//' /app/docker-entrypoint.sh && chmod +x /app/docker-entrypoint.sh
 EXPOSE 8000
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
