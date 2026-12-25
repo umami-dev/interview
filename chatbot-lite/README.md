@@ -1,5 +1,7 @@
 # triplaBotLite
 
+Please see [ML Engineer Assignment.md](<ML Engineer Assignment.md>) for the assignment instructions. This README covers how to build and run the service.
+
 A self-hosted service that answers hotel guest questions from the hotel's FAQs. `POST /ask` finds the matching FAQ and has a local LLM (Ollama) write the reply. (The Python package, Docker image and container are named `faq_retrieval`.)
 
 ## Prerequisites
