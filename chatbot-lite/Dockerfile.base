@@ -1,0 +1,35 @@
+# Heavy, rarely-changing base image: Ollama + the LLM weights. Built once by `task base.build` and tagged
+# faq_retrieval-ollama:latest; the app Dockerfile's final stage starts FROM it.
+#
+# Nothing is fetched from the network by the final image build: the Ollama release tarball and the model files
+# come from ./vendor (filled once by `task vendor.ollama` / `task vendor.model`, never from ~/.ollama).
+FROM python:3.11-slim AS ollama
+
+ARG TARGETARCH
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends zstd ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+# Bind-mount the tarball instead of COPYing it, so the 1.7 GB archive isn't stored in a layer.
+RUN --mount=type=bind,source=vendor,target=/vendor \
+    tar --zstd -xf /vendor/ollama-linux-${TARGETARCH}.tar.zst -C /usr
+
+ENV OLLAMA_MODELS=/app/ollama-models
+
+# --- model-pull: the only stage that needs the network. `task vendor.model` runs this once and exports the
+# model files into ./vendor/ollama-models. Pulling happens inside a container, so the host needs no Ollama.
+FROM ollama AS model-pull
+ARG OLLAMA_MODEL
+RUN test -n "${OLLAMA_MODEL}" \
+    && (ollama serve >/tmp/ollama-pull.log 2>&1 &) \
+    && for i in $(seq 1 60); do ollama list >/dev/null 2>&1 && break; sleep 1; done \
+    && ollama pull "${OLLAMA_MODEL}" \
+    && pkill ollama; sleep 2
+
+FROM scratch AS model-export
+COPY --from=model-pull /app/ollama-models /ollama-models
+
+# --- final: Ollama + vendored model weights --------------------------------------
+FROM ollama AS final
+ARG OLLAMA_MODEL
+ENV OLLAMA_MODEL=${OLLAMA_MODEL}
+COPY vendor/ollama-models/ /app/ollama-models/

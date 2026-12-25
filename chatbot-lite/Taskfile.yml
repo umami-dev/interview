@@ -1,0 +1,100 @@
+version: '3'
+dotenv: ['.env']
+
+vars:
+  # Pinned Ollama release, fetched once into ./vendor.
+  OLLAMA_VERSION: v0.40.19
+  # Image holding Ollama + the LLM weights (see Dockerfile.base).
+  BASE_IMAGE: faq_retrieval-ollama:latest
+
+tasks:
+  default:
+    desc: "Show available tasks"
+    cmds: [task --list]
+    silent: true
+
+  test:
+    desc: "Run the tests inside Docker (model + deps come from the image's `test` stage)"
+    deps: [vendor.embedding]
+    cmds:
+      - docker build --target test -t "${PKG_NAME}:test" .
+      - docker run --rm "${PKG_NAME}:test"
+
+  # --- Ollama + LLM: fetched once into ./vendor, baked into a local base image -------
+  vendor.ollama:
+    desc: "Download the pinned Ollama release tarball for Docker's architecture into ./vendor (once)"
+    status:
+      - test -f "vendor/ollama-linux-$(docker info --format '{{`{{.Architecture}}`}}' | sed 's/aarch64/arm64/;s/x86_64/amd64/').tar.zst"
+    cmds:
+      - |
+        ARCH=$(docker info --format '{{`{{.Architecture}}`}}' | sed 's/aarch64/arm64/;s/x86_64/amd64/')
+        mkdir -p vendor
+        curl -fL --retry 3 -C - -o "vendor/ollama-linux-${ARCH}.tar.zst.part" \
+          "https://github.com/ollama/ollama/releases/download/{{.OLLAMA_VERSION}}/ollama-linux-${ARCH}.tar.zst"
+        mv "vendor/ollama-linux-${ARCH}.tar.zst.part" "vendor/ollama-linux-${ARCH}.tar.zst"
+
+  vendor.model:
+    desc: "Pull $OLLAMA_MODEL inside a container and export its files into ./vendor/ollama-models (once per model)"
+    deps: [vendor.ollama]
+    status:
+      - test "$(cat vendor/ollama-models/.model 2>/dev/null)" = "${OLLAMA_MODEL}"
+    cmds:
+      - rm -rf vendor/ollama-models
+      - docker build -f Dockerfile.base --target model-export --build-arg "OLLAMA_MODEL=${OLLAMA_MODEL}" --output type=local,dest=vendor .
+      - echo "${OLLAMA_MODEL}" > vendor/ollama-models/.model
+
+  vendor.embedding:
+    desc: "Download the embedding model inside a container and export it into ./vendor/embedding-models (once)"
+    status:
+      - test -d vendor/embedding-models/models--intfloat--multilingual-e5-small
+    cmds:
+      - rm -rf vendor/embedding-models
+      - docker build --target embedding-export --output type=local,dest=vendor .
+
+  base.build:
+    desc: "Build the Ollama + model base image ({{.BASE_IMAGE}}) from ./vendor, with no network (skipped if it exists)"
+    deps: [vendor.model]
+    status:
+      - docker image inspect "{{.BASE_IMAGE}}" --format '{{`{{range .Config.Env}}{{println .}}{{end}}`}}' | grep -qx "OLLAMA_MODEL=${OLLAMA_MODEL}"
+    cmds:
+      - docker build -f Dockerfile.base --target final --build-arg "OLLAMA_MODEL=${OLLAMA_MODEL}" -t "{{.BASE_IMAGE}}" .
+
+  # --- Container -----------------------------------------------------------
+  build:
+    desc: "Build the service image ($PKG_NAME:latest) on the base image; builds faq.db inside it"
+    deps: [base.build, vendor.embedding]
+    cmds:
+      - docker build -t "${PKG_NAME}:latest" .
+
+  up:
+    desc: "Build and start the service in Docker on http://localhost:$PORT"
+    deps: [build]
+    cmds:
+      - docker rm -f "${PKG_NAME}" >/dev/null 2>&1 || true
+      - docker run -d --name "${PKG_NAME}" -p "${PORT}:8000" "${PKG_NAME}:latest"
+      - 'echo "Serving on http://localhost:${PORT} — try: task query"'
+
+  query:
+    desc: "Ask the running service (FAQ retrieval + LLM). Override with HOTEL_ID=3001 MESSAGE='...'"
+    cmds:
+      - |
+        curl -sS -X POST "http://localhost:${PORT}/ask" \
+          -H 'Content-Type: application/json' \
+          -d "$(printf '{"hotel_id": %s, "message": "%s"}' "${HOTEL_ID}" "${MESSAGE}")"
+        echo
+
+  down:
+    desc: "Stop and remove the container"
+    cmds:
+      - docker rm -f "${PKG_NAME}"
+
+  logs:
+    desc: "Tail the container logs"
+    cmds:
+      - docker logs -f "${PKG_NAME}"
+
+  clean:
+    desc: "Remove caches"
+    cmds:
+      - rm -rf .pytest_cache **/__pycache__ __pycache__
+      - 'echo "cleaned"'

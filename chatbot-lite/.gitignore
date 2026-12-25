@@ -1,0 +1,10 @@
+.venv
+.env
+.idea
+*.egg-info
+__pycache__
+.pytest_cache
+*DS_Store*
+faq.db
+models
+vendor

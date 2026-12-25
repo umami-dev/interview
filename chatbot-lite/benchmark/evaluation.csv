@@ -1,0 +1,399 @@
+﻿id,hotel_id,language,question,expected_group_id,expected_answer,expected_rank,expected_score,top1_answer,top1_score,actual_answer,outcome,response_time_seconds,verdict,quality_score,failure_stage,explanation
+b01,3001,en,Is this a 4-star or a 5-star hotel?,004,Amara Bangkok is a 4-star hotel.,1,0.894,Amara Bangkok is a 4-star hotel.,0.894,This hotel is a 4-star hotel.,reply,12.8,correct,5,,Reply matches the expected FAQ.
+b02,3001,en,I'm feeling unwell. Can I see a doctor at the hotel?,011,"There is no on-site clinic, but a doctor-on-call service is available.",1,0.926,"There is no on-site clinic, but a doctor-on-call service is available.",0.926,"A doctor-on-call service is available for you. Please contact the front desk, and we will arrange for a doctor to visit your room.",reply,2.9,partially_correct,3,reply,"Right FAQ, but the reply adds 'we will arrange for a doctor to visit your room', which the FAQ does not say (it only says a doctor-on-call service is available)."
+b03,3001,en,What's the earliest I can get into my room on the day I arrive?,018,Check-in is from 3:00 PM.,5,0.884,"Early check-in is subject to availability. To guarantee early access, you can book the previous night at the full rate.",0.899,"To guarantee early check-in, you can book the previous night at the full rate.",reply,2.6,partially_correct,3,dataset_ambiguity,"Reply came from the 'Can I check in early?' FAQ (book the previous night to guarantee). That is a fair answer to 'earliest I can get in', but it omits the standard 3:00 PM check-in the expected FAQ gives. Expected FAQ ranked 5th, so not a candidate."
+b04,3001,en,"Can I pay by credit card, or is it cash only?",025,"The hotel accepts cash, Visa and Mastercard.",1,0.946,"The hotel accepts cash, Visa and Mastercard.",0.946,"The hotel accepts credit cards, including Visa and Mastercard, so you can pay by credit card.",reply,2.4,correct,5,,Reply matches the expected FAQ.
+b05,3001,en,Do I have to pay to join your loyalty programme?,033,The Amara Members Programme is a free programme across all Amara properties. It has no tiers and no minimum spend.,1,0.932,The Amara Members Programme is a free programme across all Amara properties. It has no tiers and no minimum spend.,0.932,"I'm sorry, I don't have information about that.",apology,1.6,wrong,2,judge_false_reject,"Expected FAQ was a candidate (rank 1) but the judge rejected it, so the service apologised."
+b06,3001,en,How long does it take to get to the hotel from the airport?,040,"Both Suvarnabhumi (BKK) and Don Mueang (DMK) airports are about 60 minutes away by car, depending on traffic.",1,0.943,"Both Suvarnabhumi (BKK) and Don Mueang (DMK) airports are about 60 minutes away by car, depending on traffic.",0.943,"I'm sorry, I don't have information about that.",apology,1.9,wrong,2,judge_false_reject,"Expected FAQ was a candidate (rank 1) but the judge rejected it, so the service apologised."
+b07,3001,en,I use a wheelchair. Is there somewhere I can park an accessible vehicle?,047,"Yes, there are two accessible parking spaces on the ground floor behind the hotel, separate from the car park, plus a designated accessible pick-up and drop-off area.",1,0.947,"Yes, there are two accessible parking spaces on the ground floor behind the hotel, separate from the car park, plus a designated accessible pick-up and drop-off area.",0.947,"Yes, there are two accessible parking spaces on the ground floor behind the hotel, and a designated accessible pick-up and drop-off area.",reply,3.0,correct,5,,Reply matches the expected FAQ.
+b08,3001,en,We're a family of five. Can we get two rooms that connect?,054,"Connecting rooms are available in selected Deluxe, Executive and Club categories (king or twin), but they cannot be guaranteed.",1,0.921,"Connecting rooms are available in selected Deluxe, Executive and Club categories (king or twin), but they cannot be guaranteed.",0.921,"Connecting rooms are available in selected Deluxe, Executive, and Club categories (king or twin), but they cannot be guaranteed. For your family of five, we recommend booking two connecting rooms if availability allows. Please call us at 123-456-7890 to check on availability.",reply,4.3,wrong,2,reply,"Right FAQ, but the reply invents a phone number ('123-456-7890') that appears nowhere in the data."
+b09,3001,en,Whose toiletries do you stock in the bathrooms?,061,Bathroom amenities are by Balmain Paris.,1,0.918,Bathroom amenities are by Balmain Paris.,0.918,Bathroom amenities are provided by Balmain Paris.,reply,2.0,correct,5,,Reply matches the expected FAQ.
+b10,3001,en,Is it okay to bring a durian up to my room?,068,"No, durian is not permitted anywhere on the premises. A THB 5,000 cleaning fee applies.",1,0.936,"No, durian is not permitted anywhere on the premises. A THB 5,000 cleaning fee applies.",0.936,"Durian is not permitted anywhere on the premises. A THB 5,000 cleaning fee applies if you attempt to bring it in.",reply,3.2,correct,5,,Reply matches the expected FAQ.
+b11,3001,en,Tell me about the Amara Suite. How big is it and what's the view?,075,"The Amara Suite is 72 sqm on the 16th floor, with a king bed, Mahanakhon Building views, a balcony, a separate bathtub and rain shower, and Club Lounge access. It includes a free round-trip airport limousine (book at least 7 days before arrival), a bottle of wine and a fruit basket, and two laundry pieces per day.",1,0.922,"The Amara Suite is 72 sqm on the 16th floor, with a king bed, Mahanakhon Building views, a balcony, a separate bathtub and rain shower, and Club Lounge access. It includes a free round-trip airport limousine (book at least 7 days before arrival), a bottle of wine and a fruit basket, and two laundry pieces per day.",0.922,"The Amara Suite is 72 sqm and offers Mahanakhon Building views from the 16th floor. It includes a king bed, a balcony, a separate bathtub and rain shower, and Club Lounge access.",reply,4.9,correct,5,,Reply matches the expected FAQ.
+b12,3001,en,Until what time can I swim in the rooftop pool?,082,The rooftop Infinity Sky Pool is open daily from 6:00 AM to midnight.,1,0.898,The rooftop Infinity Sky Pool is open daily from 6:00 AM to midnight.,0.898,The rooftop pool is open until midnight.,reply,2.1,correct,5,,Reply matches the expected FAQ.
+b13,3001,en,"Is there somewhere to work out, and is it open late at night?",089,"Yes, the Sky Gym is on the 22nd floor and is open 24 hours. Your room key card is required for access.",1,0.905,"Yes, the Sky Gym is on the 22nd floor and is open 24 hours. Your room key card is required for access.",0.905,"Yes, there is a gym available 24 hours a day. You can access the Sky Gym on the 22nd floor with your room key card.",reply,3.5,correct,5,,Reply matches the expected FAQ.
+b14,3001,en,My rate doesn't include breakfast. How much would it cost to add it?,097,Breakfast can be added for THB 700++ per person.,1,0.944,Breakfast can be added for THB 700++ per person.,0.944,Breakfast can be added for THB 700++ per person.,reply,2.5,correct,5,,Reply matches the expected FAQ.
+b15,3001,en,"Where can I get cocktails with a view over the city, and how do I book?",104,"Yes, AkaAza Bar is a rooftop bar with city views and signature cocktails. Call +66 2 021 8888 ext. 5555 or email fnb.bangkok@amarahotels.com to reserve.",18,0.841,The concierge can be reached at +66 2 021 8808 or concierge.bangkok@amarahotels.com.,0.867,"I'm sorry, I don't have information about that.",apology,1.9,wrong,2,retrieval,"Expected FAQ ranked 18, outside the 3 candidates the judge sees, so the service apologised."
+b16,3001,en,"Can I have takeaway delivered to the hotel, and how do I pay for it?",111,Yes. Give your room number to the delivery driver and pay the provider directly.,1,0.923,Yes. Give your room number to the delivery driver and pay the provider directly.,0.923,Yes. You can have takeaway delivered to the hotel. Give your room number to the delivery driver and pay the provider directly.,reply,3.0,correct,5,,Reply matches the expected FAQ.
+b17,3001,en,Where are the nearest big shopping malls?,118,"MBK Center, CentralWorld, Siam Paragon, Central Embassy, Samyan Mitrtown and Terminal 21 are about 15–30 minutes by taxi. Chatuchak Weekend Market is also reachable by taxi.",1,0.871,"MBK Center, CentralWorld, Siam Paragon, Central Embassy, Samyan Mitrtown and Terminal 21 are about 15–30 minutes by taxi. Chatuchak Weekend Market is also reachable by taxi.",0.871,"MBK Center, CentralWorld, Siam Paragon, Central Embassy, Samyan Mitrtown, and Terminal 21 are about 15–30 minutes by taxi. Chatuchak Weekend Market is also reachable by taxi.",reply,4.2,correct,5,,Reply matches the expected FAQ.
+b18,3002,ja,メールで質問を送りたいのですが、フォームはありますか？,003,"はい、メールでのお問い合わせも承っております。
+お問い合わせメールフォームは[こちら](https://www.e-form.net/form/mail_jaiz/mailform.html)からご利用ください。
+
+※お急ぎの場合は、お電話（0557-35-2555）にてお問い合わせくださいませ。",1,0.92,"はい、メールでのお問い合わせも承っております。
+お問い合わせメールフォームは[こちら](https://www.e-form.net/form/mail_jaiz/mailform.html)からご利用ください。
+
+※お急ぎの場合は、お電話（0557-35-2555）にてお問い合わせくださいませ。",0.92,はい、メールでのお問い合わせは可能です。お問い合わせメールフォームは[こちら](https://www.e-form.net/form/mail_jaiz/mailform.html)からご利用ください。,reply,4.5,correct,5,,Reply matches the expected FAQ.
+b19,3002,ja,離れのお部屋をネットで予約したいのですが、できますか？,007,"誠に恐れ入りますが、離れの客室（BALI庵・ふじやま）のご予約は、お電話のみで承っております。
+電話番号：0557-35-2555
+
+ご希望の日程が決まりましたら、お気軽にお問い合わせくださいませ。",1,0.939,"誠に恐れ入りますが、離れの客室（BALI庵・ふじやま）のご予約は、お電話のみで承っております。
+電話番号：0557-35-2555
+
+ご希望の日程が決まりましたら、お気軽にお問い合わせくださいませ。",0.939,離れのお部室をインターネットで予約することはできません。ご予約はお電話（0557-35-2555）で承っております。,reply,4.1,correct,4,,Correct. Minor: typo 'お部室' for 'お部屋'.
+b20,3002,ja,予約を取り消したい場合は、どこから手続きすればいいですか？,011,"ご予約内容の変更・キャンセルは、お申し込みをされたサイトからお手続きください。
+ご不明な場合はお電話（0557-35-2555）にてお問い合わせください。
+
+※キャンセル料はプランや予約されたサイトにより異なる場合がございます。必ずプランの詳細からご確認をお願いいたします。",2,0.886,"ご予約は公式サイトより承っております。
+
+●宿泊日から探す場合
+「料金とご予約」のカレンダーは[こちら](https://www3.yadosys.com/reserve/ja/room/calendar/002/efemfggnemebdaeoddfeendn/all)からご覧ください。
+
+●プランから探す場合
+「プラン一覧」は[こちら](https://www3.yadosys.com/reserve/ja/plan/list/002/efemfggnemebdaeoddfeendn/all)からご覧ください。
+
+※離れの客室（BALI庵・ふじやま）のご予約は、お電話のみで承っております。",0.887,ご予約を取り消したい場合は、お申し込みをされたサイトから手続きをお願いいたします。不明な点がございましたら、0557-35-2555までお問い合わせください。,reply,4.9,correct,5,,Reply matches the expected FAQ.
+b21,3002,ja,何時にチェックインして、何時までに出ればいいですか？,015,"チェックイン：15:00
+チェックアウト：10:00
+となります。
+
+※プランにより異なる場合がございます",1,0.946,"チェックイン：15:00
+チェックアウト：10:00
+となります。
+
+※プランにより異なる場合がございます",0.946,チェックインは15時から、チェックアウトは10時までです。プランによって異なる場合がありますので、詳細はお問い合わせください。,reply,3.5,correct,5,,Reply matches the expected FAQ.
+b22,3002,ja,伊東駅まで迎えに来てもらえますか？,020,"当館では、伊東駅と当館間の送迎を行っております。
+
+■送迎時刻
+16:00の1回のみの運行となります。
+
+■ご予約方法
+前日までにお電話（0557-35-2555）にてご予約をお願いいたします。
+
+■待ち合わせ場所
+地図PDF[こちら](https://www.jaiz.net/pdf/map.pdf)に記載しております。
+
+※じゃらん等の掲載では無料送迎となっております。",7,0.824,"当館の最寄り駅はJR伊東駅で、駅からお車で約9～10分でございます。
+
+■電車でお越しの場合
+●東京方面から
+・特急踊り子号で伊東駅まで約2時間
+・新幹線こだまで熱海駅まで約50分、JRに乗り換えて伊東駅まで約25分
+●名古屋方面から
+・新幹線こだまで熱海駅まで約1時間56分、JRに乗り換えて伊東駅まで約25分
+
+伊東駅からは、送迎（要予約）またはタクシーをご利用くださいませ。
+詳しくは[こちら](https://www.jaiz.net/koutu.html)をご覧ください。",0.93,伊東駅からは送迎サービスをご利用いただけますが、予約が必要です。詳しくは[こちら](https://www.jaiz.net/koutu.html)をご覧ください。,reply,6.0,partially_correct,3,retrieval,"Expected FAQ (shuttle: one 16:00 run, book by phone the day before) ranked 7th. Reply came from the general 'how to get there' FAQ: says a shuttle exists and needs a reservation, but gives no time or how to book."
+b23,3002,ja,車で行くので、駐車スペースを事前に確保しておけますか？,024,"誠に恐れ入りますが、駐車場のご予約は承っておりません。
+空いている駐車スペースにお停めいただきますようお願いいたします。
+※無料駐車場12台分をご用意しております。",2,0.864,"お車でお越しの場合のルートは以下の通りでございます。
+
+■東京方面から
+東京 → 東名高速（35km）→ 厚木IC → 小田原厚木道路（32km）→ 小田原 → 国道135号（24km）→ 熱海 → 国道135号（10km）→ 伊東 → 当館（約9分）
+
+■名古屋方面から
+名古屋 → 東名高速（207km）→ 沼津IC → 国道414号（21km）→ 大仁 → 宇佐美・大仁道路（19km）→ 宇佐美 → 国道135号（5km）→ 伊東 → 当館（約9分）
+
+※カーナビに当館が反映されない場合がございます。その際は地図PDF[こちら](https://www.jaiz.net/pdf/map.pdf)をご参照くださいませ。",0.896,申し訳ございませんが、駐車場の予約は承っておりません。空いている駐車スペースにお停めいただきますようお願いいたします。無料駐車場として12台分をご用意しております。,reply,4.7,correct,5,,Reply matches the expected FAQ.
+b24,3002,ja,客室にはどんな備品やアメニティがありますか？,028,"客室のアメニティ・設備は以下の通りでございます。
+
+■客室設備
+バス・トイレ、シャワー、冷暖房、テレビ、冷蔵庫、温水洗浄トイレ
+
+■アメニティ
+ハンドタオル、バスタオル、ボディソープ、シャンプー・リンス、歯ブラシ・歯磨き粉、ドライヤー、浴衣、綿棒、羽毛布団
+
+■ご用意のないもの
+石けん、くし・ブラシ、髭剃り、パジャマ、シャワーキャップ、バスローブ
+※必要な方はお持ちくださいませ。",1,0.925,"客室のアメニティ・設備は以下の通りでございます。
+
+■客室設備
+バス・トイレ、シャワー、冷暖房、テレビ、冷蔵庫、温水洗浄トイレ
+
+■アメニティ
+ハンドタオル、バスタオル、ボディソープ、シャンプー・リンス、歯ブラシ・歯磨き粉、ドライヤー、浴衣、綿棒、羽毛布団
+
+■ご用意のないもの
+石けん、くし・ブラシ、髭剃り、パジャマ、シャワーキャップ、バスローブ
+※必要な方はお持ちくださいませ。",0.925,客室にはバス・トイレ、シャワー、冷暖房、テレビ、冷蔵庫、温水洗浄トイレがございます。また、ハンドタオル、バスタオル、ボディソープ、シャンプー・リンス、歯ブラシ・歯磨き粉、ドライヤー、浴衣、綿棒、羽毛布団もご用意しております。石けん、くし・ブラシ、髭剃り、パジャマ、シャワーキャップ、バスローブはご用意しておりませんので、必要な方はご自身でお持ちくださいませ。,reply,9.5,correct,5,,Reply matches the expected FAQ.
+b25,3002,ja,部屋に飲み物を冷やせる冷蔵庫はありますか？,032,全客室に冷蔵庫がございます。,1,0.945,全客室に冷蔵庫がございます。,0.945,はい、全客室に冷蔵庫がございます。,reply,2.3,correct,5,,Reply matches the expected FAQ.
+b26,3002,ja,お風呂上がりに使うタオルは部屋にありますか？,037,客室にハンドタオル・バスタオルをご用意しております。,2,0.91,"全客室にバス・トイレを完備しております。
+また、館内には無料でご利用いただける貸切温泉風呂が5つございます。",0.912,はい、部屋にハンドタオルとバスタオルをご用意しております。,reply,3.5,correct,5,,Reply matches the expected FAQ.
+b27,3002,ja,タバコを吸いたいのですが、館内のどこで吸えますか？,041,"本館の客室およびラウンジ内は禁煙となっております。
+館内に喫煙場所を設けておりますので、そちらをご利用くださいませ。
+
+なお、離れの「ふじやま（Fujiyama）」「BALI庵」は喫煙可能でございます。
+※お食事場所は禁煙となっております。",3,0.88,"館内の所定の場所に喫煙所を設けております。
+詳しい場所はスタッフまでお尋ねくださいませ。",0.889,館内の喫煙所はスタッフまでお尋ねくださいませ。,reply,2.7,partially_correct,3,dataset_ambiguity,"Reply came from the 'where are the smoking areas' FAQ (ask staff). Valid, but it omits what the expected FAQ adds (main building is non-smoking, detached rooms allow smoking)."
+b28,3002,ja,貸切風呂を使うのに追加でお金はかかりますか？,045,"当館の貸切風呂は、ご宿泊のお客様に限り、追加料金なしでご利用いただけます。
+利用時間内であれば、ご予約も不要でございます。空いているお風呂をご自由にご利用くださいませ。",1,0.941,"当館の貸切風呂は、ご宿泊のお客様に限り、追加料金なしでご利用いただけます。
+利用時間内であれば、ご予約も不要でございます。空いているお風呂をご自由にご利用くださいませ。",0.941,貸切風呂は有料ではありません。ご宿泊のお客様は無料でご利用いただけます。,reply,3.4,correct,5,,Reply matches the expected FAQ.
+b29,3002,ja,海が見えるお風呂に入りたいのですが、おすすめはありますか？,049,"一番人気は、2階の露天風呂「海一望の湯」でございます。
+本館客室と同じフロアにあり、海の絶景を眺めながらご入浴いただけます。24時間ご利用可能でございます。
+
+また、1階の露天風呂「富士見の湯」からは富士山を望むことができ、夜には星空や流れ星もご覧いただけます。",1,0.929,"一番人気は、2階の露天風呂「海一望の湯」でございます。
+本館客室と同じフロアにあり、海の絶景を眺めながらご入浴いただけます。24時間ご利用可能でございます。
+
+また、1階の露天風呂「富士見の湯」からは富士山を望むことができ、夜には星空や流れ星もご覧いただけます。",0.929,2階の露天風呂「海一望の湯」はおすすめです。海の絶景を眺めながらお風呂に入ることができます。24時間ご利用いただけます。,reply,4.7,correct,5,,Reply matches the expected FAQ.
+b30,3002,ja,食事は館内で取れますか？何時からですか？,053,"館内のダイニングルームにて、朝食・夕食をご提供しております。
+
+■夕食
+18:00より
+
+■朝食
+8:00より",4,0.881,"当館の館内施設は以下の通りでございます。
+
+●貸切温泉風呂（5つ）
+●バーラウンジ
+●自動販売機
+●ダイニングルーム
+●駐車場
+
+詳しくは[こちら](https://www.jaiz.net/shisetu.html)をご覧ください。",0.9,館内で食事をお取りいただけます。ダイニングルームでは朝食から夜までご用意しております。詳しくは[こちら](https://www.jaiz.net/shisetu.html)をご覧ください。,reply,4.3,partially_correct,2,retrieval,"Expected FAQ (dining room, dinner 18:00 / breakfast 8:00) ranked 4th. Reply came from the facility-list FAQ: says meals are available but gives no times, and adds '朝食から夜まで' which that FAQ does not state."
+b31,3002,ja,朝ごはんは和食と洋食のどちらかを選べますか？,058,"朝食は和食または洋食からお選びいただけます。
+ご予約の際に、どちらをご希望かお申し付けくださいませ。",1,0.975,"朝食は和食または洋食からお選びいただけます。
+ご予約の際に、どちらをご希望かお申し付けくださいませ。",0.975,はい、朝食は和食または洋食からお選びいただけます。ご予約の際に希望をお知らせくださいませ。,reply,3.4,correct,5,,Reply matches the expected FAQ.
+b32,3002,ja,夜にお酒を飲める場所はありますか？,062,"館内にバーラウンジがございます。
+※ラウンジ内は禁煙となっております。",2,0.847,"館内の所定の場所に喫煙所を設けております。
+詳しい場所はスタッフまでお尋ねくださいませ。",0.852,はい、館内にバーラウンジがありますが、ラウンジ内は禁煙です。,reply,3.0,correct,5,,Reply matches the expected FAQ.
+b33,3002,ja,ダイビングをしたいのですが、手配してもらえますか？,066,"ダイビングの手配を承っております。
+ご希望の際は、事前にお問い合わせくださいませ。",1,0.971,"ダイビングの手配を承っております。
+ご希望の際は、事前にお問い合わせくださいませ。",0.971,はい、ダイビングの手配は可能です。ご希望の場合は、事前にご連絡くださいませ。,reply,3.1,correct,5,,Reply matches the expected FAQ.
+b34,3002,ja,観光できる場所の情報はどこで見られますか？,070,"当館の周辺には、観光名所やスポットがたくさんございます。
+観光マップは、公式サイトの「観光案内」ページ[こちら](https://www.jaiz.net/kanko.html)からご覧いただけます。
+
+また、伊東観光協会の公式サイト[こちら](http://itospa.com/)もご参考くださいませ。",1,0.888,"当館の周辺には、観光名所やスポットがたくさんございます。
+観光マップは、公式サイトの「観光案内」ページ[こちら](https://www.jaiz.net/kanko.html)からご覧いただけます。
+
+また、伊東観光協会の公式サイト[こちら](http://itospa.com/)もご参考くださいませ。",0.888,観光できる場所の情報は、当館の公式サイトの「観光案内」ページ[こちら](https://www.jaiz.net/kanko.html)や伊東観光協会の公式サイト[こちら](http://itospa.com/)からご確認いただけます。,reply,5.5,correct,5,,Reply matches the expected FAQ.
+b35,3003,zh,我想直接打電話訂房，電話號碼是多少？,003,"可以，歡迎來電訂房或洽詢。
+電話：02-2674-9228
+預訂諮詢時間：每日 09:30～17:30（業務部遇假日公休）",1,0.919,"可以，歡迎來電訂房或洽詢。
+電話：02-2674-9228
+預訂諮詢時間：每日 09:30～17:30（業務部遇假日公休）",0.919,電話號碼是02-2674-9228。預訂諮詢時間為每日09:30至17:30， BUSINESS DEPT 遇假日公休。,reply,4.6,partially_correct,4,reply,"Right FAQ and correct number and hours, but the reply garbles the closing note: '… BUSINESS DEPT 遇假日公休' (English words leaked in; the FAQ says the sales department is closed on holidays)."
+b36,3003,zh,最近有什麼優惠的住宿方案嗎？,009,"本酒店依季節推出各式住房專案，例如含晚餐的「一泊二食」專案、春節專案、恐龍主題親子專案等。
+最新專案請參考官網「最新活動」[這裡](https://www.thegreatroots.com/events/)。",7,0.893,"住宿費用依房型及入住日期而有所不同。
+
+■房價說明
+●客房(套房)訂價為雙人入住價格，若要加人費用另計（部分房型除外）。
+●平旺日另有折扣。
+●假日為原價，需外加定價之一成服務費。
+
+平旺假日定義請參考官網公告之「住房平旺假日表」。
+最新房價請至[線上訂房](https://book-directonline.com/properties/greatrootsforestrysparesortdirect)查詢。",0.923,很抱歉，我們沒有關於此問題的資訊。,apology,1.5,wrong,2,retrieval,"Expected FAQ ranked 7, outside the 3 candidates the judge sees, so the service apologised."
+b37,3003,zh,退房之後還可以去泡溫泉嗎？,015,"可以，隔日退房後也可以繼續使用設施。
+歡迎您在離開前繼續享受森林步道及露天溫泉SPA。",2,0.915,"可以，歡迎選購一日遊方案。
+
+■逍遙遊（芬多精森林門票＋露天SPA美人湯）
+●平日每人優惠價$550（原價$800）
+●假日每人優惠價$650（原價$800）
+
+■精緻遊（芬多精森林門票＋太子饗宴或麗宴美饌擇一＋露天SPA美人湯）
+●平日每人優惠價$1,250（原價$1,658）
+●假日每人優惠價$1,600（原價$1,878）
+
+※ 以上專案春節期間不適用。
+※ 歡迎使用國民旅遊卡。
+
+詳細內容請參考[這裡](https://www.thegreatroots.com/2024daytrip/)。",0.939,可以，退房後也可以去泡溫泉。請選購一日遊方案，平日每人優惠價$550（原價$800），假日每人優惠價$650（原價$800）。詳細內容請參考[這裡](https://www.thegreatroots.com/2024daytrip/)。,reply,7.1,wrong,1,judge_wrong_pick,"Judge accepted the day-trip package FAQ (ranked 1st). The reply tells the guest to buy a day-trip package, but the expected FAQ says facilities stay free to use after check-out. Expected ranked 2nd."
+b38,3003,zh,我從桃園機場出發，要怎麼搭車到酒店？,021,"從桃園國際機場前往本酒店的方式如下：
+
+■搭乘大有巴士1968
+①於桃園機場第一、第二航廈巴士站搭乘1968
+②於「三峽恩主公醫院」（復興路449號）下車
+③轉乘計程車或Uber至本酒店，車資約400元（醫院前有計程車排班）
+※ 車資請備妥零錢，恕不找零。
+
+■住客付費接駁
+提供大板根至桃園機場送機服務。
+※ 機場接駁不含接機，接機請使用KKday、Klook或機場計程車排班。
+
+詳細資訊請參考[這裡](https://www.thegreatroots.com/traffic/)。",1,0.949,"從桃園國際機場前往本酒店的方式如下：
+
+■搭乘大有巴士1968
+①於桃園機場第一、第二航廈巴士站搭乘1968
+②於「三峽恩主公醫院」（復興路449號）下車
+③轉乘計程車或Uber至本酒店，車資約400元（醫院前有計程車排班）
+※ 車資請備妥零錢，恕不找零。
+
+■住客付費接駁
+提供大板根至桃園機場送機服務。
+※ 機場接駁不含接機，接機請使用KKday、Klook或機場計程車排班。
+
+詳細資訊請參考[這裡](https://www.thegreatroots.com/traffic/)。",0.949,從桃園機場第一、第二航廈巴士站搭乘大有巴士1968至「三峽恩主公醫院」下車，再轉乘計程車或Uber至酒店，車資約400元。也可使用酒店提供的大板根至桃園機場的付費接駁服務。詳細資訊請參考[這裡](https://www.thegreatroots.com/traffic/)。,reply,7.9,correct,5,,Reply matches the expected FAQ.
+b39,3003,zh,回程要去機場，酒店可以安排接送嗎？費用多少？,026,"本酒店提供大板根至桃園國際機場之住客付費送機服務。
+
+■費用（每車）
+●1～3人：NT$1,400元
+●4～5人：NT$1,500元
+●6～7人：NT$1,700元
+●8人：NT$2,500元
+
+※ 機場接駁不含接機，接機請使用KKday、Klook或機場計程車排班。",1,0.929,"本酒店提供大板根至桃園國際機場之住客付費送機服務。
+
+■費用（每車）
+●1～3人：NT$1,400元
+●4～5人：NT$1,500元
+●6～7人：NT$1,700元
+●8人：NT$2,500元
+
+※ 機場接駁不含接機，接機請使用KKday、Klook或機場計程車排班。",0.929,"酒店可以安排從大板根到桃園國際機場的接送服務，費用為1至3人NT$1,400元，4至5人NT$1,500元，6至7人NT$1,700元，8人NT$2,500元。",reply,5.8,correct,5,,Reply matches the expected FAQ.
+b40,3003,zh,一般客房裡有溫泉可以泡嗎？,032,"除客房名稱內有「溫泉」二字之房型以外，其他各類型客房內無溫泉設施。
+
+■附溫泉湯池房型
+●觀景溫泉家庭套房
+●觀景溫泉別墅
+
+其他房型雖無溫泉設施，但住宿貴賓可免費使用露天溫泉SPA。
+詳細內容請參考[這裡](https://www.thegreatroots.com/room-view2/)。",2,0.937,"可以，歡迎選購一日遊方案。
+
+■逍遙遊（芬多精森林門票＋露天SPA美人湯）
+●平日每人優惠價$550（原價$800）
+●假日每人優惠價$650（原價$800）
+
+■精緻遊（芬多精森林門票＋太子饗宴或麗宴美饌擇一＋露天SPA美人湯）
+●平日每人優惠價$1,250（原價$1,658）
+●假日每人優惠價$1,600（原價$1,878）
+
+※ 以上專案春節期間不適用。
+※ 歡迎使用國民旅遊卡。
+
+詳細內容請參考[這裡](https://www.thegreatroots.com/2024daytrip/)。",0.951,除觀景溫泉家庭套房和觀景溫泉別墅外，其他房型內無溫泉設施。住宿貴賓可免費使用露天溫泉SPA。更多詳細內容請參考[這裡](https://www.thegreatroots.com/room-view2/)。,reply,5.5,correct,5,,Reply matches the expected FAQ.
+b41,3003,zh,有沒有房內附溫泉湯池、適合四個人住的套房？,038,"位於園區靜謐角落的「觀景溫泉家庭套房」，房內設有溫泉湯池。
+
+■觀景溫泉家庭套房　NT$18,000+10%（四人價）
+●床型：2大床＋客廳
+●面積：約25坪／約83平方公尺
+●景觀：山景
+●房內設有溫泉湯池
+
+※ 別墅型建築，無電梯。
+詳細內容請參考[這裡](https://www.thegreatroots.com/room-view2/)。",1,0.936,"位於園區靜謐角落的「觀景溫泉家庭套房」，房內設有溫泉湯池。
+
+■觀景溫泉家庭套房　NT$18,000+10%（四人價）
+●床型：2大床＋客廳
+●面積：約25坪／約83平方公尺
+●景觀：山景
+●房內設有溫泉湯池
+
+※ 別墅型建築，無電梯。
+詳細內容請參考[這裡](https://www.thegreatroots.com/room-view2/)。",0.936,"有附溫泉的套房。觀景溫泉家庭套房適合四人入住，房內設有溫泉湯池。价格为NT$18,000+10%。",reply,5.2,correct,4,,Correct. Minor: mixes Simplified characters ('价格为') into a Traditional reply.
+b42,3003,zh,房間裡有提供浴巾嗎？,044,"客房內備有毛巾及浴巾。
+※ 使用露天溫泉SPA時請自備浴巾，或至櫃檯購買。",5,0.893,"每間客房皆有獨立衛浴。
+本館豪華雙人客房等為淋浴式衛浴，內無浴缸設備。
+
+客房內有溫泉湯池者，僅限名稱含「溫泉」二字之房型。",0.93,很抱歉，我們沒有關於此問題的資訊。,apology,1.5,wrong,2,retrieval,"Expected FAQ ranked 5, outside the 3 candidates the judge sees, so the service apologised."
+b43,3003,zh,房間可以上網嗎？要另外收費嗎？,049,客房內提供免費無線上網服務。,8,0.892,"訂餐、訂房確認後，當天恕不退費，敬請見諒。
+
+其他取消規定依預訂專案或訂房網站而有所不同。
+如有疑問，請來電 02-2674-9228 洽詢。",0.903,很抱歉，我們沒有關於此問題的資訊。,apology,1.6,wrong,2,retrieval,"Expected FAQ ranked 8, outside the 3 candidates the judge sees, so the service apologised."
+b44,3003,zh,你們的溫泉是什麼泉質？對身體有什麼好處？,055,"本酒店溫泉為地底1,530公尺探得之碳酸氫鈉泉。
+
+■特色
+●無色無味，素有「美人湯」之稱
+●微量元素含量每公升1,918mg，約為日本國家溫泉標準的2倍、台灣標準的4倍
+
+■功效
+可使肌膚白皙滑嫩，對消化系統及神經系統症狀有舒緩效果。
+
+詳細內容請參考[這裡](https://www.thegreatroots.com/about-us-2)。",1,0.964,"本酒店溫泉為地底1,530公尺探得之碳酸氫鈉泉。
+
+■特色
+●無色無味，素有「美人湯」之稱
+●微量元素含量每公升1,918mg，約為日本國家溫泉標準的2倍、台灣標準的4倍
+
+■功效
+可使肌膚白皙滑嫩，對消化系統及神經系統症狀有舒緩效果。
+
+詳細內容請參考[這裡](https://www.thegreatroots.com/about-us-2)。",0.964,"本酒店溫泉為地底1,530公尺探得之碳酸氫鈉泉，無色無味，素有「美人湯」之稱，微量元素含量豐富，可使肌膚白皙滑嫩，對消化系統及神經系統症狀有舒緩效果。",reply,6.2,correct,5,,Reply matches the expected FAQ.
+b45,3003,zh,我沒帶泳衣，可以在酒店租到嗎？,061,"本酒店不提供泳衣出租，但櫃檯有販售泳衣、泳帽及毛巾等用品。
+建議您自行攜帶較為方便。",1,0.959,"本酒店不提供泳衣出租，但櫃檯有販售泳衣、泳帽及毛巾等用品。
+建議您自行攜帶較為方便。",0.959,本酒店不提供泳衣出租，但櫃檯有販售泳衣、泳帽及毛巾等用品。建议您自行携带较为方便。,reply,3.2,correct,4,,Correct. Minor: ends in Simplified characters ('建议您自行携带较为方便') in an otherwise Traditional reply.
+b46,3003,zh,酒店的戶外泳池什麼時候開放？,067,"夏季開放戶外游泳池。
+
+■位置
+渡假酒店區2F外側中庭
+
+■開放時間
+週一至週日08:00～18:00（12:00～14:00不開放）
+※ 僅於夏季開放。
+
+■注意事項
+●房客專用。
+●池深120cm（兒童區50cm）。
+●禁止使用大型浮具及水槍。
+●遇颱風、停電等非人為因素不開放。
+
+詳細內容請參考[這裡](https://www.thegreatroots.com/leisure-facility/pool/)。",2,0.879,"露天溫泉SPA開放時間為08:00～23:00。
+※ 最後入場時間為22:30。",0.89,夏季開放戶外泳池，開放時間為週一至週日08:00～18:00（12:00～14:00不開放）。,reply,5.6,correct,5,,Reply matches the expected FAQ.
+b47,3003,zh,住宿期間可以預約按摩或芳療嗎？,072,"本酒店設有「森SPA」及「足體館」。
+
+■森SPA（觀景會館）
+使用天然植物萃取五行精油之中西合併芳療按摩。
+●花の漾（40分鐘）：NT$1,680
+●泉の漾（60分鐘）：NT$2,380
+●森の漾（90分鐘）：NT$3,480
+開放時間：13:30～22:00（每週二休館）
+預約專線：02-2674-9228 分機3716、3717
+
+■足體館（露天溫泉SPA區）
+●腳底按摩（40分鐘）：NT$700
+●半身按摩（30分鐘）：NT$700
+●腳底＋半身（70分鐘）：NT$1,300
+開放時間：13:30～22:00（每週二公休）
+預約專線：02-2674-9228 分機3701
+
+※ 均採預約制，預訂成功，當日恕無法取消。",1,0.911,"本酒店設有「森SPA」及「足體館」。
+
+■森SPA（觀景會館）
+使用天然植物萃取五行精油之中西合併芳療按摩。
+●花の漾（40分鐘）：NT$1,680
+●泉の漾（60分鐘）：NT$2,380
+●森の漾（90分鐘）：NT$3,480
+開放時間：13:30～22:00（每週二休館）
+預約專線：02-2674-9228 分機3716、3717
+
+■足體館（露天溫泉SPA區）
+●腳底按摩（40分鐘）：NT$700
+●半身按摩（30分鐘）：NT$700
+●腳底＋半身（70分鐘）：NT$1,300
+開放時間：13:30～22:00（每週二公休）
+預約專線：02-2674-9228 分機3701
+
+※ 均採預約制，預訂成功，當日恕無法取消。",0.911,可以預約按摩或芳療。您可撥打預約專線02-2674-9228 分機3716、3717預約。,reply,7.3,correct,5,,Reply matches the expected FAQ.
+b48,3003,zh,早餐從幾點開始供應？,078,"早餐時間為07:00～10:00。
+※ 尖峰時段08:30～10:00。",1,0.951,"早餐時間為07:00～10:00。
+※ 尖峰時段08:30～10:00。",0.951,早餐從早上七點開始供應。,reply,2.1,correct,5,,Reply matches the expected FAQ.
+b49,3003,zh,園區裡有可以喝咖啡的地方嗎？幾點營業？,084,"「板根咖啡廳」提供芬多精咖啡、飲品、輕食及牛肉麵等。
+
+■營業時間
+●週一至週四：10:00～21:00
+●週五：10:00～22:00
+●假日：08:00～22:00
+
+■最後點餐
+●飲品：打烊前30分鐘
+●輕食：打烊前60分鐘
+●牛肉麵：平日20:00、假日19:00
+
+■消費
+每人最低消費NT$150起，另加收一成服務費。
+
+■座位數
+120席
+
+洽詢電話：02-2674-9228 分機3601",1,0.916,"「板根咖啡廳」提供芬多精咖啡、飲品、輕食及牛肉麵等。
+
+■營業時間
+●週一至週四：10:00～21:00
+●週五：10:00～22:00
+●假日：08:00～22:00
+
+■最後點餐
+●飲品：打烊前30分鐘
+●輕食：打烊前60分鐘
+●牛肉麵：平日20:00、假日19:00
+
+■消費
+每人最低消費NT$150起，另加收一成服務費。
+
+■座位數
+120席
+
+洽詢電話：02-2674-9228 分機3601",0.916,園區內有板根咖啡廳，營業時間為週一至週四10:00～21:00，週五10:00～22:00，假日08:00～22:00。咖啡廳於打烊前60分鐘停止輕食點餐，打烊前30分鐘停止飲品點餐。,reply,7.5,correct,5,,Reply matches the expected FAQ.
+b50,3003,zh,入住前有什麼東西需要自己帶？,090,"為讓您住得更舒適，建議攜帶以下物品：
+
+●牙刷、牙膏、梳子、刮鬍刀等（客房內不提供一次性備品）
+●泳衣、泳帽、浴巾（露天溫泉SPA用）
+●戶外拖鞋
+●好走的鞋子（森林步道用）",4,0.891,"客房須於下午3時以後入住。
+您可以提早到櫃檯辦理手續先使用設施，例如森林步道、露天溫泉SPA等。",0.929,很抱歉，我們沒有關於此問題的資訊。,apology,1.7,wrong,2,retrieval,"Expected FAQ ranked 4, outside the 3 candidates the judge sees, so the service apologised."

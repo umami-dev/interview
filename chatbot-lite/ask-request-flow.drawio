@@ -1,0 +1,102 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="start" value="&lt;b&gt;POST /ask&lt;/b&gt;&lt;br&gt;{hotel_id, message}" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="290" y="20" width="220" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="hl" value="&lt;b&gt;Look up hotel language&lt;/b&gt;&lt;br&gt;(SQLite)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="290" y="100" width="220" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec1" value="Message already in the hotel's FAQ language?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="260" y="180" width="280" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="tr" value="&lt;b&gt;LLM: translate message&lt;/b&gt;&lt;br&gt;into the hotel's language, for retrieval only&lt;br&gt;(empty result: keep original)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="620" y="195" width="240" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="emb" value="&lt;b&gt;Embed search text&lt;/b&gt;&lt;br&gt;multilingual-e5-small (local, ONNX)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="290" y="320" width="220" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="ret" value="&lt;b&gt;Retrieve top-K FAQs&lt;/b&gt; (K = 3)&lt;br&gt;cosine similarity against the hotel's FAQ question vectors; distinct answers, most similar first" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="270" y="415" width="260" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="db" value="SQLite&lt;br&gt;faq.db&lt;br&gt;(built into the image)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="640" y="405" width="130" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="judge" value="&lt;b&gt;LLM judge: next candidate&lt;/b&gt; (most similar first)&lt;br&gt;Is the guest's message about the same topic as this FAQ question?&lt;br&gt;(sees the original message and the FAQ question only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="265" y="530" width="270" height="85" as="geometry"/>
+    </mxCell>
+    <mxCell id="dec2" value="Judged relevant?&lt;br&gt;(unparseable = no)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="290" y="650" width="220" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="more" value="More candidates left?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="610" y="650" width="200" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="comp" value="&lt;b&gt;LLM: write the reply&lt;/b&gt;&lt;br&gt;Input: guest message + the first relevant FAQ's question and answer; reply language detected in code, grounded only in that FAQ&lt;br&gt;(empty output: return the FAQ answer as-is)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="255" y="800" width="290" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="apol" value="&lt;b&gt;Canned apology&lt;/b&gt; in the guest's language&lt;br&gt;matched_question = null" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="600" y="810" width="220" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="resp" value="&lt;b&gt;Response&lt;/b&gt;&lt;br&gt;{answer, matched_question}" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="290" y="940" width="220" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="note" value="&lt;b&gt;Errors&lt;/b&gt;&lt;br&gt;Unknown hotel_id: 404&lt;br&gt;Ollama unreachable / LLM failure: 503" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="20" y="95" width="190" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="lg1" value="LLM step (Ollama, qwen2.5:7b)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="20" y="700" width="190" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="lg2" value="Code / retrieval step" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="20" y="740" width="190" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="lg3" value="Decision" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="20" y="780" width="190" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="start" target="hl">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="hl" target="dec1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="dec1" target="emb">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="dec1" target="tr">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="search text" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="tr" target="emb">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e6" value="query vector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="emb" target="ret">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e7" value="reads FAQ rows" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;" edge="1" parent="1" source="db" target="ret">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e8" value="K candidates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="ret" target="judge">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="judge" target="dec2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e10" value="Yes: stop at the first" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="dec2" target="comp">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e11" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="dec2" target="more">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e12" value="Yes: next candidate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="more" target="judge">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e13" value="No: none matched" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="more" target="apol">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="comp" target="resp">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="apol" target="resp">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
